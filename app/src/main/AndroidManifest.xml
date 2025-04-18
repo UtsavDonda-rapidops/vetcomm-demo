@@ -42,7 +42,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data
-                    android:host="todo.androidappactions.com"
+                    android:host="com.rapidops.vetcomm"
                     android:scheme="https" />
             </intent-filter>
 

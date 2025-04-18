@@ -25,12 +25,12 @@ android {
 
     defaultConfig {
         // This ID uniquely identifies your app on the device and in Google Play Store
-        applicationId "PUT_YOUR_APPLICATION_ID_HERE"
+        applicationId "com.rapidops.vetcomm"
 
         minSdkVersion rootProject.minSdkVersion
-        targetSdkVersion rootProject.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        targetSdkVersion 34
+        versionCode 11
+        versionName "1.11"
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
