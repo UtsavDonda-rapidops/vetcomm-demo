@@ -45,4 +45,16 @@
 
     </shortcut>
 
+    <!-- OPEN_APP_FEATURE capability declaration -->
+    <capability android:name="actions.intent.OPEN_APP_FEATURE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.rapidops.vetcomm"
+            android:targetClass="com.rapidops.vetcomm.MainActivity">
+            <parameter
+                android:name="feature"
+                android:key="feature"/>
+        </intent>
+    </capability>
+
 </shortcuts>

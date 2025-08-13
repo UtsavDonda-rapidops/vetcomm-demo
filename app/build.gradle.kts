@@ -20,8 +20,8 @@ android {
         applicationId = "com.rapidops.vetcomm"
         minSdk = 30
         targetSdk = 36
-        versionCode = 16
-        versionName = "1.16"
+        versionCode = 18
+        versionName = "1.18"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
