@@ -1,56 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2024 Rapidops
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Google Assistant Shortcut for Activity Screen -->
+    <!-- shortcuts that are bound to the OPEN_APP_FEATURE capability -->
     <shortcut
-        android:shortcutId="open_activity_screen"
-        android:enabled="true"
-        android:icon="@drawable/ic_launcher_foreground"
-        android:shortcutShortLabel="@string/activity_screen_short_label"
-        android:shortcutLongLabel="@string/activity_screen_long_label"
-        android:shortcutDisabledMessage="@string/activity_screen_disabled_message">
-
-        <!-- Intent to open the activity screen -->
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:data="vetcomm://activity_tasks" />
-
-        <!-- Google Assistant capability -->
+        android:shortcutId="activity_screen"
+        android:shortcutShortLabel="@string/activity_screen_short_label">
         <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
             <parameter-binding
                 android:key="feature"
-                android:value="@array/activity_screen_synonyms" />
+                android:value="@array/activity_screen_synonyms"/>
         </capability-binding>
-
     </shortcut>
 
-    <!-- Additional shortcut for tasks specifically -->
     <shortcut
-        android:shortcutId="open_tasks"
-        android:enabled="true"
-        android:icon="@drawable/ic_launcher_foreground"
-        android:shortcutShortLabel="@string/tasks_short_label"
-        android:shortcutLongLabel="@string/tasks_long_label"
-        android:shortcutDisabledMessage="@string/tasks_disabled_message">
-
-        <intent
-            android:action="android.intent.action.VIEW"
-            android:data="vetcomm://tasks" />
-
+        android:shortcutId="tasks"
+        android:shortcutShortLabel="@string/tasks_short_label">
         <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
             <parameter-binding
                 android:key="feature"
-                android:value="@array/tasks_synonyms" />
+                android:value="@array/tasks_synonyms"/>
         </capability-binding>
-
     </shortcut>
 
-    <!-- OPEN_APP_FEATURE capability declaration -->
+    <!--    OPEN_APP_FEATURE BII
+        https://developers.google.com/assistant/app/reference/built-in-intents/common/open-app-feature
+        Be sure to replace all occurrences of com.rapidops.vetcomm with your
+        application ID you specified in app/build.gradle.
+    -->
     <capability android:name="actions.intent.OPEN_APP_FEATURE">
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="com.rapidops.vetcomm"
             android:targetClass="com.rapidops.vetcomm.MainActivity">
+            <!-- Parameter mapping for feature -->
             <parameter
                 android:name="feature"
                 android:key="feature"/>

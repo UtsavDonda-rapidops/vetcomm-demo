@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2024 Rapidops
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     https://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  ~
+  -->
 
 <resources>
     <string name="app_name">Vetcomm</string>
+    <string name="action_settings">Settings</string>
 
     <!-- Shortcut labels for Activity Screen -->
     <string name="activity_screen_short_label">Activity</string>
@@ -13,27 +30,32 @@
     <string name="tasks_long_label">Open Tasks</string>
     <string name="tasks_disabled_message">Tasks are currently unavailable</string>
 
+    <!-- Activity types -->
+    <string name="activity_screen">Activity Screen</string>
+    <string name="activity_tasks">Tasks</string>
+    <string name="activity_unknown">Unknown</string>
+
     <!-- Google Assistant synonyms for activity screen -->
-    <string-array name="activity_screen_synonyms">
-        <item>activity screen</item>
-        <item>activity</item>
-        <item>activities</item>
-        <item>activity view</item>
-        <item>activity page</item>
-        <item>show activities</item>
-        <item>open activities</item>
-        <item>my activities</item>
-    </string-array>
+    <array name="activity_screen_synonyms">
+        <item>Activity Screen</item>
+        <item>Activity</item>
+        <item>Activities</item>
+        <item>Activity View</item>
+        <item>Activity Page</item>
+        <item>Show Activities</item>
+        <item>Open Activities</item>
+        <item>My Activities</item>
+    </array>
 
     <!-- Google Assistant synonyms for tasks -->
-    <string-array name="tasks_synonyms">
-        <item>tasks</item>
-        <item>task list</item>
-        <item>my tasks</item>
-        <item>task screen</item>
-        <item>task view</item>
-        <item>to do</item>
-        <item>todo</item>
-    </string-array>
+    <array name="tasks_synonyms">
+        <item>Tasks</item>
+        <item>Task List</item>
+        <item>My Tasks</item>
+        <item>Task Screen</item>
+        <item>Task View</item>
+        <item>To Do</item>
+        <item>Todo</item>
+    </array>
 
 </resources>

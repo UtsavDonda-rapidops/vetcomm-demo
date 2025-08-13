@@ -18,8 +18,15 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // Simple check for Google Assistant shortcut
-        val screenType = intent.data?.host ?: intent.getStringExtra("screen_type")
+        // Handle Google Assistant feature parameter
+        val feature = intent.getStringExtra("feature")
+        val screenType = when (feature?.lowercase()) {
+            "activity screen", "activity", "activities", "activity view", "activity page",
+            "show activities", "open activities", "my activities" -> "activity_tasks"
+            "tasks", "task list", "my tasks", "task screen", "task view",
+            "to do", "todo" -> "tasks"
+            else -> null
+        }
 
         setContent {
             VetcommTheme {
