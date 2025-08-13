@@ -1,3 +1,37 @@
 <resources>
     <string name="app_name">Vetcomm</string>
+
+    <!-- Shortcut labels for Activity Screen -->
+    <string name="activity_screen_short_label">Activity</string>
+    <string name="activity_screen_long_label">Open Activity Screen</string>
+    <string name="activity_screen_disabled_message">Activity screen is currently unavailable</string>
+
+    <!-- Shortcut labels for Tasks -->
+    <string name="tasks_short_label">Tasks</string>
+    <string name="tasks_long_label">Open Tasks</string>
+    <string name="tasks_disabled_message">Tasks are currently unavailable</string>
+
+    <!-- Google Assistant synonyms for activity screen -->
+    <string-array name="activity_screen_synonyms">
+        <item>activity screen</item>
+        <item>activity</item>
+        <item>activities</item>
+        <item>activity view</item>
+        <item>activity page</item>
+        <item>show activities</item>
+        <item>open activities</item>
+        <item>my activities</item>
+    </string-array>
+
+    <!-- Google Assistant synonyms for tasks -->
+    <string-array name="tasks_synonyms">
+        <item>tasks</item>
+        <item>task list</item>
+        <item>my tasks</item>
+        <item>task screen</item>
+        <item>task view</item>
+        <item>to do</item>
+        <item>todo</item>
+    </string-array>
+
 </resources>

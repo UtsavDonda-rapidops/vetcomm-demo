@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Google Assistant Shortcut for Activity Screen -->
+    <shortcut
+        android:shortcutId="open_activity_screen"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/activity_screen_short_label"
+        android:shortcutLongLabel="@string/activity_screen_long_label"
+        android:shortcutDisabledMessage="@string/activity_screen_disabled_message">
+
+        <!-- Intent to open the activity screen -->
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="vetcomm://activity_tasks" />
+
+        <!-- Google Assistant capability -->
+        <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
+            <parameter-binding
+                android:key="feature"
+                android:value="@array/activity_screen_synonyms" />
+        </capability-binding>
+
+    </shortcut>
+
+    <!-- Additional shortcut for tasks specifically -->
+    <shortcut
+        android:shortcutId="open_tasks"
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher_foreground"
+        android:shortcutShortLabel="@string/tasks_short_label"
+        android:shortcutLongLabel="@string/tasks_long_label"
+        android:shortcutDisabledMessage="@string/tasks_disabled_message">
+
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="vetcomm://tasks" />
+
+        <capability-binding android:key="actions.intent.OPEN_APP_FEATURE">
+            <parameter-binding
+                android:key="feature"
+                android:value="@array/tasks_synonyms" />
+        </capability-binding>
+
+    </shortcut>
+
+</shortcuts>
