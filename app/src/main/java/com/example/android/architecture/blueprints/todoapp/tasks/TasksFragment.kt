@@ -40,7 +40,6 @@ import com.example.android.architecture.blueprints.todoapp.util.setupSnackbar
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 
-
 /**
  * Const values from App Action capability's parameter key
  */
@@ -124,14 +123,13 @@ class TasksFragment : Fragment() {
 
         viewModel.filterKeyword.observe(viewLifecycleOwner, { keyword: String? ->
             val searchView1: SearchView = searchItem.actionView as SearchView
-            searchView1.apply{
+            searchView1.apply {
                 setQuery(keyword, false)
                 setIconifiedByDefault(false)
             }
             searchItem.expandActionView()
             menu.findItem(R.id.searchBar).expandActionView()
         })
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

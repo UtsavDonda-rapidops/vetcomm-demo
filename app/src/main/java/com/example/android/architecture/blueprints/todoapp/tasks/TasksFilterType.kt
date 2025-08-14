@@ -22,7 +22,6 @@ const val COMPLETED_TASK_VALUE = "completed_tasks"
 const val ACTIVE_TASK_VALUE = "active_tasks"
 const val ALL_TASK_VALUE = "all_tasks"
 
-
 /**
  * Used with the filter spinner in the tasks list.
  * @param value Id injected with the corresponding Android resource from res folder.

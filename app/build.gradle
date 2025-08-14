@@ -20,6 +20,12 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 apply plugin: "androidx.navigation.safeargs.kotlin"
 
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
 android {
     compileSdkVersion rootProject.compileSdkVersion
 
@@ -28,9 +34,9 @@ android {
         applicationId "com.rapidops.vetcomm"
 
         minSdkVersion rootProject.minSdkVersion
-        targetSdkVersion 34
-        versionCode 11
-        versionName "1.11"
+        targetSdkVersion rootProject.targetSdkVersion
+        versionCode 30
+        versionName "1.30"
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
@@ -47,6 +53,17 @@ android {
         }
     }
 
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+
     buildTypes {
         debug {
             minifyEnabled false
@@ -54,13 +71,19 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             testProguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguardTest-rules.pro'
             isDefault = true
-        }
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+         }
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             testProguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguardTest-rules.pro'
-        }
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+         }
     }
 
     flavorDimensions "default"
